@@ -1,3 +1,4 @@
+
 'use server';
 
 import { HfInference } from '@huggingface/inference';
@@ -77,3 +78,21 @@ export async function getTitleFromDescription(description: string): Promise<{ ti
 
   return { title };
 }
+
+/**
+ * Summarizes an ad description using a summarization model.
+ * @param description The ad description.
+ * @returns The summarized text.
+ */
+export async function getSummaryFromDescription(description: string): Promise<{ summary: string }> {
+    const response = await hf.summarization({
+      model: 'facebook/bart-large-cnn',
+      inputs: description,
+      parameters: {
+        max_length: 50,
+        min_length: 20,
+      }
+    });
+  
+    return { summary: response.summary_text };
+  }

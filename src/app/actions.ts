@@ -2,7 +2,7 @@
 'use server';
 
 import { z } from 'zod';
-import { getCategoryFromDescription, getTitleFromDescription } from '@/lib/huggingface';
+import { getCategoryFromDescription, getTitleFromDescription, getSummaryFromDescription } from '@/lib/huggingface';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
@@ -83,3 +83,17 @@ export async function getAdTitleSuggestion(description: string): Promise<{ title
       return { error: 'Could not get an AI suggestion at this time.' };
     }
   }
+
+export async function getAdSummarySuggestion(description: string): Promise<{ summary: string } | { error: string }> {
+  if (!description || description.length < 20) {
+    return { error: 'Please provide a longer description for a better suggestion.' };
+  }
+  
+  try {
+    const result = await getSummaryFromDescription(description);
+    return result;
+  } catch (error) {
+    console.error('AI summarization failed:', error);
+    return { error: 'Could not get an AI suggestion at this time.' };
+  }
+}

@@ -19,10 +19,10 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { createAd, getCategorySuggestion, getAdTitleSuggestion } from '@/app/actions';
+import { createAd, getCategorySuggestion, getAdTitleSuggestion, getAdSummarySuggestion } from '@/app/actions';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
-import { Rocket, Wand2, Terminal } from 'lucide-react';
+import { Rocket, Wand2, Terminal, TextQuote } from 'lucide-react';
 
 const adFormSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters'),
@@ -49,6 +49,7 @@ export default function AdCreationForm() {
   const [isSuggestingCategory, setIsSuggestingCategory] = useState(false);
   const [aiTitleSuggestion, setAiTitleSuggestion] = useState('');
   const [isSuggestingTitle, setIsSuggestingTitle] = useState(false);
+  const [isSummarizing, setIsSummarizing] = useState(false);
 
 
   const form = useForm<AdFormValues>({
@@ -91,6 +92,19 @@ export default function AdCreationForm() {
     setIsSuggestingTitle(false);
   };
 
+  const handleSummarySuggestion = async () => {
+    setIsSummarizing(true);
+    const description = form.getValues('description');
+    const result = await getAdSummarySuggestion(description);
+    if ('summary' in result) {
+      form.setValue('description', result.summary);
+    } else {
+      // You could show an error to the user here
+      console.error(result.error);
+    }
+    setIsSummarizing(false);
+  };
+
 
   return (
     <Card>
@@ -122,7 +136,7 @@ export default function AdCreationForm() {
                     <FormControl>
                       <Input placeholder="e.g., 'Vintage Leather Sofa'" {...field} />
                     </FormControl>
-                    <Button type="button" variant="outline" size="icon" onClick={handleTitleSuggestion} disabled={isSuggestingTitle || form.getValues('description').length < 20} aria-label="Suggest Title with AI">
+                    <Button type="button" variant="outline" size="icon" onClick={handleTitleSuggestion} disabled={isSuggestingTitle || form.watch('description').length < 20} aria-label="Suggest Title with AI">
                         <Wand2 className={`h-4 w-4 ${isSuggestingTitle ? 'animate-pulse' : ''}`} />
                     </Button>
                   </div>
@@ -137,7 +151,13 @@ export default function AdCreationForm() {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                    <div className="flex items-center justify-between">
+                        <FormLabel>Description</FormLabel>
+                        <Button type="button" variant="ghost" size="sm" onClick={handleSummarySuggestion} disabled={isSummarizing || form.watch('description').length < 50} className="text-xs -mr-2 -my-1">
+                            <TextQuote className={`mr-2 h-3 w-3 ${isSummarizing ? 'animate-pulse' : ''}`} />
+                            Summarize
+                        </Button>
+                    </div>
                   <FormControl>
                     <Textarea
                       placeholder="Describe your item in detail..."
@@ -147,7 +167,7 @@ export default function AdCreationForm() {
                     />
                   </FormControl>
                   <FormDescription>
-                    Provide a detailed description to get better AI suggestions for title and category.
+                    Provide a detailed description to get better AI suggestions for title and category. Or write a long description and have AI summarize it for you.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -179,7 +199,7 @@ export default function AdCreationForm() {
                         <FormControl>
                             <Input placeholder="e.g., 'Furniture'" {...field} />
                         </FormControl>
-                        <Button type="button" variant="outline" size="icon" onClick={handleCategorySuggestion} disabled={isSuggestingCategory || form.getValues('description').length < 20} aria-label="Suggest Category with AI">
+                        <Button type="button" variant="outline" size="icon" onClick={handleCategorySuggestion} disabled={isSuggestingCategory || form.watch('description').length < 20} aria-label="Suggest Category with AI">
                             <Wand2 className={`h-4 w-4 ${isSuggestingCategory ? 'animate-pulse' : ''}`} />
                         </Button>
                         </div>
