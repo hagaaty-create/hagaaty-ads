@@ -96,3 +96,31 @@ export async function getSummaryFromDescription(description: string): Promise<{ 
   
     return { summary: response.summary_text };
   }
+
+/**
+ * Generates an ad title and description from keywords.
+ * @param keywords The keywords for the ad.
+ * @returns The generated title and description.
+ */
+export async function generateAdFromKeywords(keywords: string): Promise<{ title: string, description: string }> {
+    const titlePrompt = `Generate a short, engaging, and SEO-friendly title for a classified ad about: "${keywords}". Title:`;
+    const titleResponse = await hf.textGeneration({
+        model: 'mistralai/Mistral-7B-Instruct-v0.2',
+        inputs: titlePrompt,
+        parameters: { max_new_tokens: 15, return_full_text: false, temperature: 0.7 },
+    });
+    let title = titleResponse.generated_text.replace(/"/g, '').split('\n')[0].trim();
+     if (title.endsWith('.') || title.endsWith(',')) {
+        title = title.slice(0, -1);
+    }
+
+    const descriptionPrompt = `Generate a compelling and detailed classified ad description based on these keywords: "${keywords}". The ad should highlight the key features and benefits. Description:`;
+    const descriptionResponse = await hf.textGeneration({
+        model: 'mistralai/Mistral-7B-Instruct-v0.2',
+        inputs: descriptionPrompt,
+        parameters: { max_new_tokens: 100, return_full_text: false, temperature: 0.8 },
+    });
+    const description = descriptionResponse.generated_text.trim();
+
+    return { title, description };
+}

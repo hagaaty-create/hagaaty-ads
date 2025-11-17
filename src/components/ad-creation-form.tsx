@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useFormState, useFormStatus } from 'react-dom';
@@ -23,6 +22,8 @@ import { createAd, getCategorySuggestion, getAdTitleSuggestion, getAdSummarySugg
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { Rocket, Wand2, Terminal, TextQuote } from 'lucide-react';
+import AIAssistant from './ai-assistant';
+
 
 const adFormSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters'),
@@ -105,12 +106,19 @@ export default function AdCreationForm() {
     setIsSummarizing(false);
   };
 
+  const handleApplySuggestion = (title: string, description: string) => {
+    form.setValue('title', title);
+    form.setValue('description', description);
+  };
+
 
   return (
     <Card>
       <Form {...form}>
         <form action={dispatch}>
           <CardContent className="space-y-6 pt-6">
+            <AIAssistant onApplySuggestion={handleApplySuggestion} />
+
             {formState.message && !formState.errors && (
                 <Alert>
                   <Rocket className="h-4 w-4" />

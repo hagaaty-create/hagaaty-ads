@@ -2,7 +2,7 @@
 'use server';
 
 import { z } from 'zod';
-import { getCategoryFromDescription, getTitleFromDescription, getSummaryFromDescription } from '@/lib/huggingface';
+import { getCategoryFromDescription, getTitleFromDescription, getSummaryFromDescription, generateAdFromKeywords } from '@/lib/huggingface';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
@@ -96,4 +96,18 @@ export async function getAdSummarySuggestion(description: string): Promise<{ sum
     console.error('AI summarization failed:', error);
     return { error: 'Could not get an AI suggestion at this time.' };
   }
+}
+
+export async function generateAd(keywords: string): Promise<{ title: string; description: string; } | { error: string }> {
+    if (!keywords || keywords.trim().length === 0) {
+        return { error: 'Please provide some keywords to generate an ad.' };
+    }
+
+    try {
+        const result = await generateAdFromKeywords(keywords);
+        return result;
+    } catch (error) {
+        console.error('AI ad generation failed:', error);
+        return { error: 'Could not generate an ad at this time.' };
+    }
 }
