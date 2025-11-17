@@ -2,7 +2,7 @@
 'use server';
 
 import { z } from 'zod';
-import { getCategoryFromDescription, getTitleFromDescription, getSummaryFromDescription, generateAdFromKeywords } from '@/lib/huggingface';
+import { getCategoryFromDescription, getTitleFromDescription, getSummaryFromDescription, generateAdFromKeywords, getConversationalResponse } from '@/lib/huggingface';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
@@ -111,3 +111,21 @@ export async function generateAd(keywords: string): Promise<{ title: string; des
         return { error: 'Could not generate an ad at this time.' };
     }
 }
+
+
+export async function talkToAssistant(
+    message: string,
+    history: { role: 'user' | 'assistant'; content: string }[]
+  ): Promise<{ response: string } | { error: string }> {
+    if (!message || message.trim().length === 0) {
+      return { error: 'Please enter a message.' };
+    }
+  
+    try {
+      const result = await getConversationalResponse(message, history);
+      return result;
+    } catch (error) {
+      console.error('AI chat failed:', error);
+      return { error: 'The assistant could not respond at this time.' };
+    }
+  }

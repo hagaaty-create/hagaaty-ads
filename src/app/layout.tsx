@@ -3,6 +3,7 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import Header from '@/components/header';
 import { Toaster } from '@/components/ui/toaster';
+import AIChatAssistant from '@/components/ai-chat-assistant';
 
 export const metadata: Metadata = {
   title: 'Hagaaty Ads Platform',
@@ -38,6 +39,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
         </div>
         <Toaster />
+        <AIChatAssistant />
       </body>
     </html>
   );

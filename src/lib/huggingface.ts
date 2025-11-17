@@ -124,3 +124,34 @@ export async function generateAdFromKeywords(keywords: string): Promise<{ title:
 
     return { title, description };
 }
+
+
+/**
+ * Gets a conversational response from a model.
+ * @param message The user's message.
+ * @param history The past conversation history.
+ * @returns The bot's response.
+ */
+export async function getConversationalResponse(
+    message: string,
+    history: { role: 'user' | 'assistant'; content: string }[]
+  ): Promise<{ response: string }> {
+    const response = await hf.chatCompletion({
+      model: 'mistralai/Mistral-7B-Instruct-v0.2',
+      messages: [
+        { role: 'system', content: 'You are a helpful AI assistant for the Hagaaty Ads website. Answer questions about the website and help users create ads.' },
+        ...history,
+        { role: 'user', content: message }
+      ],
+      max_tokens: 150,
+      temperature: 0.7,
+    });
+  
+    const content = response.choices[0].message.content;
+
+    if (!content) {
+        throw new Error('Failed to get a response from the model.');
+    }
+  
+    return { response: content };
+}
