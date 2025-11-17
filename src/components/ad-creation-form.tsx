@@ -65,6 +65,7 @@ export default function AdCreationForm() {
 
   const handleCategorySuggestion = async () => {
     setIsSuggestingCategory(true);
+    setAiCategorySuggestion('');
     const description = form.getValues('description');
     const result = await getCategorySuggestion(description);
     if ('category' in result) {
@@ -78,6 +79,7 @@ export default function AdCreationForm() {
   
   const handleTitleSuggestion = async () => {
     setIsSuggestingTitle(true);
+    setAiTitleSuggestion('');
     const description = form.getValues('description');
     const result = await getAdTitleSuggestion(description);
     if ('title' in result) {
@@ -120,7 +122,7 @@ export default function AdCreationForm() {
                     <FormControl>
                       <Input placeholder="e.g., 'Vintage Leather Sofa'" {...field} />
                     </FormControl>
-                    <Button type="button" variant="outline" size="icon" onClick={handleTitleSuggestion} disabled={isSuggestingTitle} aria-label="Suggest Title with AI">
+                    <Button type="button" variant="outline" size="icon" onClick={handleTitleSuggestion} disabled={isSuggestingTitle || form.getValues('description').length < 20} aria-label="Suggest Title with AI">
                         <Wand2 className={`h-4 w-4 ${isSuggestingTitle ? 'animate-pulse' : ''}`} />
                     </Button>
                   </div>
@@ -177,7 +179,7 @@ export default function AdCreationForm() {
                         <FormControl>
                             <Input placeholder="e.g., 'Furniture'" {...field} />
                         </FormControl>
-                        <Button type="button" variant="outline" size="icon" onClick={handleCategorySuggestion} disabled={isSuggestingCategory} aria-label="Suggest Category with AI">
+                        <Button type="button" variant="outline" size="icon" onClick={handleCategorySuggestion} disabled={isSuggestingCategory || form.getValues('description').length < 20} aria-label="Suggest Category with AI">
                             <Wand2 className={`h-4 w-4 ${isSuggestingCategory ? 'animate-pulse' : ''}`} />
                         </Button>
                         </div>

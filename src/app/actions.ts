@@ -2,8 +2,7 @@
 'use server';
 
 import { z } from 'zod';
-import { categorizeAd } from '@/ai/flows/categorize-ads';
-import { generateAdTitle } from '@/ai/flows/ai-generate-ad-title';
+import { getCategoryFromDescription, getTitleFromDescription } from '@/lib/huggingface';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
@@ -63,7 +62,7 @@ export async function getCategorySuggestion(description: string): Promise<{ cate
   }
   
   try {
-    const result = await categorizeAd({ description });
+    const result = await getCategoryFromDescription(description);
     return result;
   } catch (error) {
     console.error('AI categorization failed:', error);
@@ -77,7 +76,7 @@ export async function getAdTitleSuggestion(description: string): Promise<{ title
     }
     
     try {
-      const result = await generateAdTitle({ description });
+      const result = await getTitleFromDescription(description);
       return result;
     } catch (error) {
       console.error('AI title generation failed:', error);
