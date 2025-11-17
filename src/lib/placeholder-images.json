@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A modern sofa for a living room.",
+      "imageUrl": "https://images.unsplash.com/photo-1759722665935-0967b4e0da93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtb2Rlcm4lMjBzb2ZhfGVufDB8fHx8MTc2MzMwMzM5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern sofa"
+    },
+    {
+      "id": "2",
+      "description": "A vintage bicycle.",
+      "imageUrl": "https://images.unsplash.com/photo-1663427768578-aa88be42bf56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx2aW50YWdlJTIwYmljeWNsZXxlbnwwfHx8fDE3NjMzNTYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vintage bicycle"
+    },
+    {
+      "id": "3",
+      "description": "A collection of rare books.",
+      "imageUrl": "https://images.unsplash.com/photo-1612531769483-d658d85a9c2e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyYXJlJTIwYm9va3N8ZW58MHx8fHwxNzYzNDExNzIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rare books"
+    },
+    {
+      "id": "4",
+      "description": "A high-end gaming laptop.",
+      "imageUrl": "https://images.unsplash.com/photo-1623934199716-dc28818a6ec7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnYW1pbmclMjBsYXB0b3B8ZW58MHx8fHwxNzYzMzA4MjQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gaming laptop"
+    },
+    {
+      "id": "5",
+      "description": "A stylish leather jacket.",
+      "imageUrl": "https://images.unsplash.com/photo-1551028719-00167b16eac5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsZWF0aGVyJTIwamFja2V0fGVufDB8fHx8MTc2MzMzMDM0NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leather jacket"
+    },
+    {
+      "id": "6",
+      "description": "An acoustic guitar.",
+      "imageUrl": "https://images.unsplash.com/photo-1630110330918-ced8a801add8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhY291c3RpYyUyMGd1aXRhcnxlbnwwfHx8fDE3NjM0MDMyOTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "acoustic guitar"
+    },
+    {
+      "id": "7",
+      "description": "A professional DSLR camera.",
+      "imageUrl": "https://images.unsplash.com/photo-1616423640778-28d1b53229bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxEU0xSJTIwY2FtZXJhfGVufDB8fHx8MTc2MzQwNTM0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "DSLR camera"
+    },
+    {
+      "id": "8",
+      "description": "A set of kitchen appliances.",
+      "imageUrl": "https://images.unsplash.com/photo-1586208958839-06c17cacdf08?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxraXRjaGVuJTIwYXBwbGlhbmNlc3xlbnwwfHx8fDE3NjMzNTQ4Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kitchen appliances"
+    }
+  ]
 }

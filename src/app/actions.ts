@@ -1,0 +1,86 @@
+
+'use server';
+
+import { z } from 'zod';
+import { categorizeAd } from '@/ai/flows/categorize-ads';
+import { generateAdTitle } from '@/ai/flows/ai-generate-ad-title';
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+
+const adSchema = z.object({
+  title: z.string().min(5, 'Title must be at least 5 characters'),
+  description: z.string().min(20, 'Description must be at least 20 characters'),
+  price: z.coerce.number().min(0, 'Price must be a positive number'),
+  category: z.string().min(1, 'Category is required'),
+});
+
+export type FormState = {
+  message: string;
+  errors?: {
+    title?: string[];
+    description?: string[];
+    price?: string[];
+    category?: string[];
+  };
+};
+
+export async function createAd(
+  prevState: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const validatedFields = adSchema.safeParse({
+    title: formData.get('title'),
+    description: formData.get('description'),
+    price: formData.get('price'),
+    category: formData.get('category'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      message: 'Failed to create ad. Please check the errors below.',
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  // Here you would typically save the data to your PostgreSQL database
+  console.log('New Ad Data:', validatedFields.data);
+  
+  // Simulate database insertion delay
+  await new Promise(resolve => setTimeout(resolve, 1000));
+
+  // Invalidate cache and redirect
+  revalidatePath('/');
+  redirect('/');
+
+  // This part is unreachable due to redirect, but good practice for non-redirect cases
+  return { message: 'Successfully created ad!' };
+}
+
+
+export async function getCategorySuggestion(description: string): Promise<{ category: string, confidence: number } | { error: string }> {
+  if (!description || description.length < 20) {
+    return { error: 'Please provide a longer description for a better suggestion.' };
+  }
+  
+  try {
+    const result = await categorizeAd({ description });
+    return result;
+  } catch (error) {
+    console.error('AI categorization failed:', error);
+    return { error: 'Could not get an AI suggestion at this time.' };
+  }
+}
+
+export async function getAdTitleSuggestion(description: string): Promise<{ title: string } | { error: string }> {
+    if (!description || description.length < 20) {
+      return { error: 'Please provide a longer description for a better suggestion.' };
+    }
+    
+    try {
+      const result = await generateAdTitle({ description });
+      return result;
+    } catch (error) {
+      console.error('AI title generation failed:', error);
+      return { error: 'Could not get an AI suggestion at this time.' };
+    }
+  }
